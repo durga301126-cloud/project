@@ -1,0 +1,147 @@
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const jobsData = [
+    {
+      id: 1,
+      title: "Frontend Developer",
+      company: "Infosys",
+      location: "Chennai",
+      description: "Develop React applications and UI components."
+    },
+    {
+      id: 2,
+      title: "Backend Developer",
+      company: "TCS",
+      location: "Bangalore",
+      description: "Build REST APIs using Node.js and Express."
+    },
+    {
+      id: 3,
+      title: "UI/UX Designer",
+      company: "Wipro",
+      location: "Hyderabad",
+      description: "Design user-friendly interfaces and prototypes."
+    },
+    {
+      id: 4,
+      title: "Full Stack Developer",
+      company: "Accenture",
+      location: "Pune",
+      description: "Develop frontend and backend applications."
+    }
+  ];
+
+  const [role, setRole] = useState("");
+  const [location, setLocation] = useState("");
+  const [selectedJob, setSelectedJob] = useState(null);
+  const [bookmarks, setBookmarks] = useState([]);
+
+  const filteredJobs = jobsData.filter((job) => {
+    return (
+      job.title.toLowerCase().includes(role.toLowerCase()) &&
+      job.location.toLowerCase().includes(location.toLowerCase())
+    );
+  });
+
+  const toggleBookmark = (job) => {
+    if (bookmarks.find((item) => item.id === job.id)) {
+      setBookmarks(bookmarks.filter((item) => item.id !== job.id));
+    } else {
+      setBookmarks([...bookmarks, job]);
+    }
+  };
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h1>Job Portal</h1>
+
+      <input
+        type="text"
+        placeholder="Search by Role"
+        value={role}
+        onChange={(e) => setRole(e.target.value)}
+        style={{ marginRight: "10px", padding: "8px" }}
+      />
+
+      <input
+        type="text"
+        placeholder="Search by Location"
+        value={location}
+        onChange={(e) => setLocation(e.target.value)}
+        style={{ padding: "8px" }}
+      />
+
+      <h2>Job Listings</h2>
+
+      {filteredJobs.map((job) => (
+        <div
+          key={job.id}
+          style={{
+            border: "1px solid gray",
+            padding: "10px",
+            marginBottom: "10px"
+          }}
+        >
+          <h3>{job.title}</h3>
+          <p>
+            <strong>Company:</strong> {job.company}
+          </p>
+          <p>
+            <strong>Location:</strong> {job.location}
+          </p>
+
+          <button onClick={() => setSelectedJob(job)}>
+            View Details
+          </button>
+
+          <button
+            onClick={() => toggleBookmark(job)}
+            style={{ marginLeft: "10px" }}
+          >
+            {bookmarks.find((item) => item.id === job.id)
+              ? "Bookmarked"
+              : "Bookmark"}
+          </button>
+        </div>
+      ))}
+
+      {selectedJob && (
+        <div
+          style={{
+            marginTop: "20px",
+            border: "2px solid blue",
+            padding: "15px"
+          }}
+        >
+          <h2>Job Details</h2>
+          <h3>{selectedJob.title}</h3>
+          <p>
+            <strong>Company:</strong> {selectedJob.company}
+          </p>
+          <p>
+            <strong>Location:</strong> {selectedJob.location}
+          </p>
+          <p>{selectedJob.description}</p>
+        </div>
+      )}
+
+      <h2>Saved Jobs</h2>
+
+      {bookmarks.length === 0 ? (
+        <p>No bookmarked jobs.</p>
+      ) : (
+        <ul>
+          {bookmarks.map((job) => (
+            <li key={job.id}>
+              {job.title} - {job.company}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export default App;
